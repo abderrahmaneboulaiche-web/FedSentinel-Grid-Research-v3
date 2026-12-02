@@ -18,11 +18,11 @@ All base v2 upgrades (4-channel `MambaClassifier`, 27-feature SGCC `handcrafted`
 | **E1** | Self-Supervised Pretraining (`TimeMAELite`) | Masked temporal patch encoder (`60,196` params) + frozen kNN / Mahalanobis / IForest + cross-dataset transfer | Frozen `TimeMAELite` reaches **0.6766 PR-AUC (UCI)**, **0.5898 (London)**, **0.3542 (SGCC)**, and strong zero-shot transfer (`SGCC→London_d: 0.4657`, `UCI→London: 0.5029`) |
 | **E2** | Multi-Scale Context (`CrossScaleAE`) | Cross-scale fine↔coarse Transformer AE (`scales ∈ {(1,), (1,2), (1,2,4)}`, `ctx ∈ {48, 96, 192}`) with active scale-1 bottleneck | `ctx1_scales1` hits **0.6134 PR-AUC on London** (`long24 AP=0.6362`) and **0.3848 on SGCC**; federated `+MultiScale` gains **+11.5 pts PR-AUC** on London (`0.4063` vs `0.2909`) |
 | **E3** | Contamination-Robust Learning (`StableAuxAE`) | Disentangled stable/aux latents (`51,656` params) + trimmed loss under `0% / 5% / 10%` training contamination | Beats `TransformerAE` by **+7–8 pts PR-AUC on SGCC** (`0.3746` vs `0.3008` at 5% contamination; `0.3737` vs `0.2919` at 7.9% natural theft) |
-| **E4** | Hyperspherical OOD Detection (`HyperOOD`) | Dual-branch Time + FFT Frequency hyperspherical encoder (`18,561` params) with kNN / Mahalanobis scoring | `London → UCI`: **0.9438 AUROC / 0.2542 FPR95** vs `0.1648 AUROC / 0.9940 FPR95` for naive reconstruction-error OOD; `UCI_d → SGCC`: **0.7751 AUROC** (`freq_only`) |
+| **E4** | Hyperspherical OOD Detection (`HyperOOD`) | Dual-branch Time + FFT Frequency hyperspherical encoder (`18,561` params) with kNN / Mahalanobis scoring | `London → UCI`: **0.9438 AUROC / 0.2542 FPR95** vs `0.1648 AUROC / 0.9940 FPR95` for naive reconstruction-error OOD; `UCI_d → SGCC`: **0.7795 AUROC** (`freq_only`, maha) |
 | **E5** | Lightweight Edge Model (`PatchCNN`) | Ultra-compact patch CNN (`2,820` params) + compact prototype bank (`0.49 MB`) | **37.8× fewer parameters & FL comm/round (`0.108 MB`)** and **8.5× faster inference (`5.2 ms / 1k windows`)** than `MambaAE`, while outperforming it on London (`0.4387` vs `0.3444`) |
 | **E6** | Multi-Client Drift & Retrain Policy | Per-client seasonal-residual Page-Hinkley/CUSUM + online causal quorum (`≥3/5` clients) with stationary negative control | **100% precision & recall** across both London & UCI: `inject_none` = no retrain, `inject_temporary_10d` = no retrain, `inject_persistent` = retrain triggered (`day 516` London, `day 540` UCI) |
 | **E7** | 3-Layer Explainable RCA | Layer 1 temporal patch occlusion, Layer 2 robust feature-deviation z-scores, Layer 3 Bonferroni-corrected Granger association (strictly non-causal) | Occlusion top-patch hit rate **55.0% vs 38.1% random (SGCC)** and **64.0% vs 40.0% random (London)**; London peer-mean predictive link `p_adj=0.0111` (`reverse_p=0.774`) |
-| **E8–E9** | Unified Central + Federated Ablation | 36 full ablation blocks (`Central` + 4 FL algos × 2 partitions × 2 datasets × `{0%, 10%}` contamination) comparing `Baseline`, `+SSL`, `+MultiScale`, `+Robust`, `Combined`, and `+OODhead` gating | Federated `+Robust` leads SGCC (**`0.4302` mean PR-AUC**, **`49.3 MB` comm**, +11.7 pts over Baseline); Federated `+MultiScale` leads London (**`0.4063` clean / `0.3858` contam**); OOD gating lowers FPR on every pair |
+| **E8–E9** | Unified Central + Federated Ablation | 36 full ablation blocks (`Central` + 4 FL algos × 2 partitions × 2 datasets × `{0%, 10%}` contamination) comparing `Baseline`, `+SSL`, `+MultiScale`, `+Robust`, `Combined`, and `+OODhead` gating | Federated `+Robust` leads SGCC (**`0.4302` mean PR-AUC**, **`49.3 MB` comm**, +11.7 pts over Baseline); Federated `+MultiScale` leads London (**`0.4063` clean / `0.3858` contam**); OOD gating lowers FPR on **19 / 20 pairs** (100% of federated and `Combined+OODhead` pairs) |
 | **E10** | `ExtendedResearchAgent` | Joint anomaly + OOD uncertainty + drift + RCA evidence engine (`results/agent/ext_demo_report.json`) | Flags dirty SGCC customer (`severity=high`, `joint_decision=anomaly_but_ood_uncertain`, `ood=0.0354>0.0126`, `5.11×` thr, RCA top z: `std +6.20σ`, `min -5.42σ`) while keeping control `severity=low`, `ood.flag=false` |
 
 ---
@@ -70,8 +70,8 @@ All base v2 upgrades (4-channel `MambaClassifier`, 27-feature SGCC `handcrafted`
 | Direction (`ID → OOD`) | Best `HyperOOD` Variant | AUROC | AUPR-out | FPR95 | Recon Baseline AUROC |
 |---|---|---:|---:|---:|---:|
 | `London → UCI` | **HyperOOD `time+freq` (kNN)** | **0.9438** | **0.9457** | **0.2542** | 0.1648 |
-| `UCI → London` | HyperOOD `time_only` (kNN) | 0.7941 | 0.7858 | 0.6867 | 0.9392 |
-| `UCI_d → SGCC` | **HyperOOD `freq_only` (kNN)** | **0.7751** | **0.9927** | **0.6553** | 0.5545 |
+| `UCI → London` | HyperOOD `time_only` (maha) | 0.8820 | 0.8917 | 0.4199 | 0.9392 |
+| `UCI_d → SGCC` | **HyperOOD `freq_only` (maha)** | **0.7795** | **0.9930** | **0.6102** | 0.5545 |
 | `UCI_d → London_d` | **HyperOOD `freq_only` (kNN)** | **0.7607** | **0.7909** | **0.7491** | 0.5315 |
 | `SGCC → London_d` | **HyperOOD `time_only` (kNN)** | **0.6804** | **0.0572** | **0.8574** | 0.5226 |
 
@@ -94,7 +94,7 @@ All base v2 upgrades (4-channel `MambaClassifier`, 27-feature SGCC `handcrafted`
 
 ## Visual Highlights
 
-| v3 Ablation PR-AUC (`E1`) | v3 Communication vs Accuracy (`E6`) |
+| v3 Ablation PR-AUC (`E1`, bars L→R: `Baseline`, `+SSL`, `+MultiScale`, `+Robust`, `Combined`) | v3 Communication vs Accuracy (`E6`) |
 |---|---|
 | ![v3 Ablation PR-AUC](results/figures/E1_ablation_pr_auc.png) | ![v3 Ablation Comm Cost](results/figures/E6_ablation_comm_cost.png) |
 
@@ -152,11 +152,21 @@ ood_state = torch.load(
     weights_only=True,
 )
 
-# 3. Federated checkpoint (state dict wrapped under "w" + round metadata)
+# 3. Federated checkpoint (flat 1D numpy.ndarray parameter vectors: "best_w" = val-best, "w" = last round)
 fed_ckpt = torch.load(
     "results/checkpoints/fed/ext_fed_Combined_SGCC_NonIID_FedAdam_c0.1_s42_main.pt",
     map_location="cpu",
     weights_only=False,
 )
-model_weights = fed_ckpt["w"]  # ready for model.load_state_dict(model_weights)
+
+def load_vec(model, vec):
+    t = torch.as_tensor(vec, dtype=torch.float32)
+    i = 0
+    with torch.no_grad():
+        for p in model.parameters():
+            n = p.numel()
+            p.copy_(t[i : i + n].view_as(p))
+            i += n
+
+load_vec(model, fed_ckpt["best_w"])  # loads validation-best federated weights into model
 ```
