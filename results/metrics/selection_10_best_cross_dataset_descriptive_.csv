@@ -1,0 +1,13 @@
+resolution,label_type,model,pr_auc
+daily,synthetic_injected,DenseAE,0.48597475088296066
+halfhour,synthetic_injected,IsolationForest,0.4749576329401765
+halfhour,synthetic_injected,DenseAE,0.4634444710208443
+daily,synthetic_injected,IsolationForest,0.44828017327200664
+halfhour,synthetic_injected,TCNAE,0.41421002791731487
+halfhour,synthetic_injected,MambaAE,0.4137903633941861
+daily,synthetic_injected,TCNAE,0.3794343108589896
+daily,synthetic_injected,MambaAE,0.37860036338775876
+daily,real_customer,IsolationForest,0.0893134288699727
+daily,real_customer,DenseAE,0.07343427792423801
+daily,real_customer,MambaAE,0.0715906881208549
+daily,real_customer,TCNAE,0.07103726506744662

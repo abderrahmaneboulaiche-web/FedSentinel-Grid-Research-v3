@@ -1,0 +1,18 @@
+# Raw / processed datasets (re-downloaded automatically by the notebook)
+data/
+*.zip
+*.tar.gz
+*.z01
+*.z02
+
+# Intermediate raw run JSONs & score arrays (aggregated in results/metrics/*.csv)
+results/runs/
+results/scores/
+results/logs/
+
+# Python / Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

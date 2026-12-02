@@ -1,0 +1,19 @@
+dataset,seed,n,temporal_top_patch_hit_rate,random_hit_rate_expected,label_type,kind,top_feature_mode,hist_source,candidate,lag,p_value,p_adj_bonferroni,r2_gain,reverse_p,reading,caveat
+SGCC,42,200.0,0.55,0.38135416666666666,synthetic_injected,,,,,,,,,,,
+SGCC,42,,,,synthetic_injected,drop,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,flatline,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,high_level,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,pattern_shift,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,scaled_theft,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,spike,max,customer_other_normal,,,,,,,,
+SGCC,42,,,,synthetic_injected,variance_change,flat_frac,customer_other_normal,,,,,,,,
+SGCC,42,,,,association_only,granger_example,,,client_peer_mean,3.0,0.9744229097320188,1.0,0.00021419616600587104,0.9949363856697833,لا دليل على ارتباط تنبؤي بمتوسط الأقران,Granger ≠ سببية؛ متغيرات خفية غير مرصودة
+London,42,200.0,0.64,0.4003125,synthetic_injected,,,,,,,,,,,
+London,42,,,,synthetic_injected,drop,min,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,flatline,flat_frac,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,high_level,min,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,pattern_shift,std,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,scaled_theft,min,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,spike,min,customer_train,,,,,,,,
+London,42,,,,synthetic_injected,variance_change,min,customer_train,,,,,,,,
+London,42,,,,association_only,granger_example,,,client_peer_mean,3.0,0.005570227407125853,0.011140454814251705,0.01736832183460612,0.7742083021613514,ارتباط تنبؤي بمتوسط الأقران (قد يعكس حدثاً مشتركاً، لا يثبت سبباً),Granger ≠ سببية؛ متغيرات خفية غير مرصودة

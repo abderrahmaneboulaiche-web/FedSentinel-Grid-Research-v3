@@ -1,0 +1,20 @@
+{
+  "fed_kmeans_equals_central_lloyd": true,
+  "fed_knn_exact_merge": true,
+  "fed_lse_exact": true,
+  "fed_mahalanobis_exact": true,
+  "ood_metrics_sane": true,
+  "drift_no_false_persistent": 2,
+  "drift_temporary_detected": true,
+  "drift_persistent_detected": {
+    "start": 599,
+    "confirmed_day": 633
+  },
+  "retrain_policy": true,
+  "granger_detects_lagged_driver_and_direction": {
+    "p_true": 5.319085882160988e-269,
+    "p_noise": 0.23999020126257822,
+    "p_reverse": 0.06147055301633383
+  },
+  "bonferroni": true
+}

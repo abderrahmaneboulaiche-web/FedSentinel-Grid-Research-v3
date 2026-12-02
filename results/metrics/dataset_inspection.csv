@@ -1,0 +1,6 @@
+dataset,customers,steps,period,unit,start,end,missing_pct,zero_pct,real_labels,positives
+SGCC,12000,1034,7,kWh/day,2014-01-01,2016-10-31,25.60868794326241,13.25552869116699,customer-level FLAG,1024.0
+UCI,150,35040,48,kW,2013-01-01,2015-01-01,4.790258751902588,0.11506849315068492,NONE (no ground truth),
+London,200,35040,48,kWh/half-hour,2012-02-29,2014-02-28,2.550927511415525,2.1161101598173517,NONE (no ground truth),
+UCI_d,150,730,7,kW (daily mean),2013-01-01,2014-12-31,4.793607305936073,0.0,NONE (no ground truth),
+London_d,200,730,7,kWh/half-hour (daily mean),2012-02-29,2014-02-27,2.5397260273972604,1.0746575342465754,NONE (no ground truth),

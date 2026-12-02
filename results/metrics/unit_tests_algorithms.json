@@ -1,0 +1,19 @@
+{
+  "FedAvg_weighted_mean": true,
+  "FedProx_mu0_equals_FedAvg": true,
+  "FedProx_large_mu_shrinks_step": true,
+  "SCAFFOLD_invariant_and_unbiased": {
+    "err_scaffold": 9.440976529270756e-16,
+    "err_fedavg": 0.2877528975383896
+  },
+  "FedAdam_direction": true,
+  "FedAdam_decreases_objective": true,
+  "FedYogi_decreases_objective": true,
+  "FedAdagrad_decreases_objective": true,
+  "FedNova_equals_FedAvg_equal_steps": true,
+  "FedDyn_error": 1.273735995075827e-15,
+  "robust_aggregators_resist_1_outlier": true,
+  "dp_accountant_monotone": true,
+  "ebm_stats_pooling_exact": true,
+  "algo_state_roundtrip": true
+}

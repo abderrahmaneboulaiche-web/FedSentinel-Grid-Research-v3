@@ -1,0 +1,4 @@
+dataset,label_type,algorithm,val_pr_auc
+London,synthetic_injected,FedAvg,0.4429152465342159
+SGCC,synthetic_injected,FedAdam,0.3724634034457849
+SGCC,real_customer,SCAFFOLD,0.09518235250293383
